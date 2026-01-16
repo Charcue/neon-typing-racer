@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Type Racer - 3D typing racing game powered by Three.js">
+    <title>Type Racer 3D | Racing Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Orbitron:wght@700;900&display=swap"
+        rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-DBMJ21Iu.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Bwseu6RB.css">
+</head>
+
+<body>
+    <!-- HUD Overlay -->
+    <div class="hud">
+        <div class="hud__top">
+            <div class="hud__metrics">
+                <div class="hud__metric">
+                    <span class="hud__label">WPM</span>
+                    <span class="hud__value" id="wpm">0</span>
+                </div>
+                <div class="hud__metric">
+                    <span class="hud__label">ACCURACY</span>
+                    <span class="hud__value" id="accuracy">100%</span>
+                </div>
+                <div class="hud__metric">
+                    <span class="hud__label">LEVEL</span>
+                    <span class="hud__value" id="level">1</span>
+                </div>
+            </div>
+
+            <div class="hud__mode-selector">
+                <button id="mode-race" class="mode-btn active">RACE MODE</button>
+                <button id="mode-guess" class="mode-btn">GUESS MODE</button>
+            </div>
+        </div>
+
+        <div class="hud__center">
+            <div class="hud__word-label">TARGET WORD</div>
+            <div class="hud__word" id="current-word">READY</div>
+        </div>
+
+        <div class="hud__input-container">
+            <input type="text" id="word-input" class="hud__input" placeholder="Type here..." autocomplete="off"
+                autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="overlay">
+        <div class="overlay__content">
+            <h1 class="overlay__title">TYPE RACER</h1>
+            <p class="overlay__subtitle">SYSTEM INITIALIZING...</p>
+            <button id="start-btn" class="btn btn--primary">
+                BEGIN SIMULATION (SPACEBAR)
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="end-screen" class="overlay hidden">
+        <div class="overlay__content">
+            <h2 class="overlay__title" id="result-title">OBJECTIVE ACCOMPLISHED</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card__label">FINAL WPM</div>
+                    <div class="stat-card__value" id="final-wpm">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__label">ACCURACY</div>
+                    <div class="stat-card__value" id="final-accuracy">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__label">LEVEL</div>
+                    <div class="stat-card__value" id="final-level">0</div>
+                </div>
+            </div>
+            <button id="restart-btn" class="btn btn--secondary">
+                RESTART SYSTEM
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>
